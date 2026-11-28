@@ -37,6 +37,7 @@ const reels: ReelItem[] = [
 ]
 
 const archive = [
+  { number: 'M06', title: 'Hear Me Out: We Are All Evil', date: '31st October', href: '/m6' },
   { number: 'M05', title: 'Hear Me Out: Movie or Experience?', date: '10th October', href: '/m5' },
   { number: 'M04', title: 'Does celebrity worship have gone too far?', date: '19th September', href: '/m4' },
   { number: 'M03', title: 'Are Teachers Necessary In The Age Of AI?', date: '5th September' },
@@ -196,7 +197,7 @@ export default function Page() {
     if (typeof window === 'undefined') return
     const params = new URLSearchParams(window.location.search)
     const code = params.get('code')
-    const returnTo = localStorage.getItem('hmo_auth_return_to') || '/m6'
+    const returnTo = localStorage.getItem('hmo_auth_return_to') || '/m7'
     
     if (code) {
       localStorage.removeItem('hmo_auth_return_to')
@@ -216,14 +217,14 @@ export default function Page() {
       <header className="site-header">
         <BrandMark />
         <nav className={menuOpen ? 'nav-links is-open' : 'nav-links'} aria-label="Main navigation">
-          <a href="#m06" onClick={() => setMenuOpen(false)}>M06</a>
-          <Link href="/m6" onClick={() => setMenuOpen(false)}>Live Vote</Link>
+          <a href="#m07" onClick={() => setMenuOpen(false)}>M07</a>
+          <Link href="/m7" onClick={() => setMenuOpen(false)}>Live Vote</Link>
           <a href="#why" onClick={() => setMenuOpen(false)}>Why we meet</a>
           <a href="#archive" onClick={() => setMenuOpen(false)}>Archive</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
         <div className="header-actions">
-          <a href="https://forms.gle/KGG9pDwU8Vh5Xwmw6" target="_blank" rel="noopener noreferrer" className="button button-small button-black">Register <ArrowUpRight size={15} /></a>
+          <Link href="/m7" className="button button-small button-black">Live Ballot <ArrowUpRight size={15} /></Link>
           <button className="menu-button" onClick={() => setMenuOpen((value) => !value)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -232,117 +233,102 @@ export default function Page() {
 
       <section className="hero section-pad">
         <div className="hero-copy">
-          <p className="eyebrow"><CircleDot size={12} fill="currentColor" /> An Ahmedabad community for curious people • 🎭 HALLOWEEN SPECIAL</p>
+          <p className="eyebrow"><CircleDot size={12} fill="currentColor" /> An Ahmedabad community for curious people • Vol. 07</p>
           <h1>Say it<br /><span>out</span><i>.</i></h1>
-          <p className="hero-intro">A room for ideas, opinions, and the conversations we usually keep in our heads. This Halloween, we dive into the darker corners of human psychology.🕯️</p>
-          <a href="#m06" className="button button-red">See what&apos;s next <ArrowDown size={18} /></a>
+          <p className="hero-intro">A room for ideas, opinions, and the conversations we usually keep in our heads. This Sunday, we put modern relationships under the microscope.</p>
+          <a href="#m07" className="button button-red">See what&apos;s next <ArrowDown size={18} /></a>
         </div>
         <div className="hero-poster" aria-label="A typographic poster for the Hear Me Out community">
-          <div className="poster-sticker">WE<br />ARE<br />EVIL</div>
+          <div className="poster-sticker">WHAT<br />ARE<br />WE?</div>
           <div className="poster-word">HEAR<br /><span>ME</span><br />OUT</div>
-          <div className="poster-doodle">🎭</div>
-          <p className="poster-caption">come with a point.<br />leave questioning yourself.</p>
+          <div className="poster-doodle">✳</div>
+          <p className="poster-caption">come with opinions.<br />leave with clarity. hopefully.</p>
         </div>
-        <div className="hero-note">Vol. 06 <span>•</span> Halloween Special <span>•</span> Ahmedabad, India</div>
+        <div className="hero-note">Vol. 07 <span>•</span> 29 Nov 2026 <span>•</span> Ahmedabad, India</div>
       </section>
 
       <section className="marquee" aria-label="Community statement">
-        <div className="marquee-track">HEAR ME OUT PRESENTS WE ARE ALL EVIL <span>🕯️</span> DISCUSS • DEBATE • DISAGREE <span>🎭</span> ONE EXPERT • ONE BATTLE OF MORALS • ONE GAME OF DECEPTION <span>🥀</span> HALLOWEEN SPECIAL <span>✳</span></div>
+        <div className="marquee-track">HEAR ME OUT IS BACK <span>✳</span> WHAT ARE WE, ANYWAYS? <span>•</span> LABELS: CLARITY OR CAGE? <span>✳</span> WITH TRAPTI GANDHI (EKAGRA) <span>•</span> 29 NOV, MONKEY CAFE <span>✳</span></div>
       </section>
 
-      <section id="m06" className="event-section section-pad">
-        <div className="section-label"><span>01</span><span>The Next Motion • M06</span></div>
+      <section id="m07" className="event-section section-pad">
+        <div className="section-label"><span>01</span><span>The Next Motion • M07</span></div>
         <div className="event-grid">
           <div>
-            <p className="eyebrow red-text">M06 / 🎭 HALLOWEEN SPECIAL / REGISTRATIONS OPEN</p>
-            <h2>Hear Me Out:<br /><em>We Are All</em><br />Evil.</h2>
+            <p className="eyebrow red-text">M07 / 29 NOVEMBER 2026 / SUNDAY • 4-6 PM</p>
+            <h2>What Are We,<br /><em>Anyways?</em></h2>
 
-            <div style={{ margin: '1.5rem 0 1rem', maxWidth: '440px' }}>
-              <p style={{ fontSize: '1rem', lineHeight: 1.4, fontWeight: 800, margin: '0 0 0.5rem' }}>
-                Why does safe fear excite us? What does our true crime fascination reveal about who we really are?
+            <div style={{ margin: '1.5rem 0 1.25rem', maxWidth: '460px' }}>
+              <p style={{ fontSize: '1.05rem', lineHeight: 1.4, fontWeight: 800, margin: '0 0 0.65rem' }}>
+                Does calling someone &ldquo;partner&rdquo; magically fix commitment issues, or just give us new expectations to be disappointed by?
               </p>
-              <p style={{ fontSize: '0.84rem', lineHeight: 1.45, opacity: 0.85, margin: 0 }}>
-                How good are you when nobody is watching? One expert. One battle of morals. One game of deception.🥀
+              <p style={{ fontSize: '0.88rem', lineHeight: 1.5, opacity: 0.85, margin: 0 }}>
+                Labels, situationships, mixed signals, expectations. We want connection, but we also want freedom. So why does not knowing where we stand feel so uncomfortable?
               </p>
             </div>
 
-            {/* The 3 Acts */}
+            {/* The 2 Core Parts */}
             <div className="acts-grid-wrapper">
               <div className="act-card-item">
                 <div className="act-card-top">
-                  <span className="act-number-tag">01 / THE UNMASKING 🕯️</span>
-                  <span className="act-badge-pill">🧠 The Lecture</span>
+                  <span className="act-number-tag">01 / THE DEBATE</span>
+                  <span className="act-badge-pill">Live Motion</span>
                 </div>
-                <strong className="act-speaker-badge">Dr. Harshil Vyas (IIT Research Consultant)</strong>
+                <strong className="act-speaker-badge">Labels don&apos;t define relationships, they limit relationships.</strong>
                 <p className="act-desc-text">
-                  Why fear excites us, why true crime draws us in, and what disturbing curiosity reveals about our character.
+                  Do labels bring clarity, security and accountability, or are we just putting feelings into boxes and expecting them to work?
                 </p>
-                <Link href="/m6?tab=svo" className="act-action-link">
-                  Take Dr. Harshil&apos;s SVO Study (Pre &amp; Post) →
+                <Link href="/m7" className="act-action-link">
+                  Cast Your Vote on Motion 07 →
                 </Link>
               </div>
 
               <div className="act-card-item">
                 <div className="act-card-top">
-                  <span className="act-number-tag">02 / MORAL TRIBUNAL ⚖️</span>
-                  <span className="act-badge-pill">⚔️ The Debate</span>
+                  <span className="act-number-tag">02 / THE LECTURE</span>
+                  <span className="act-badge-pill">Psychology &amp; Relationships</span>
                 </div>
+                <strong className="act-speaker-badge">Ms. Trapti Gandhi • Psychologist, Relationship Coach &amp; Founder of Ekagra</strong>
                 <p className="act-desc-text">
-                  Does curiosity reveal character? Are we good by morals, or only because society punishes us when we&apos;re not?
-                </p>
-                <Link href="/m6" className="act-action-link">
-                  Open Live Motion 06 Ballot →
-                </Link>
-              </div>
-
-              <div className="act-card-item">
-                <div className="act-card-top">
-                  <span className="act-number-tag">03 / THE IMPOSTER 🎭</span>
-                  <span className="act-badge-pill">🕵️ The Mafia Game</span>
-                </div>
-                <p className="act-desc-text">
-                  A psychological game of deception where trust costs everything. Hidden identities and questionable intentions.
+                  From situationships to mixed signals: why we crave labels, fear ambiguity, overthink a &ldquo;hey&rdquo;, and still say &ldquo;I&apos;m chill, it&apos;s not that deep.&rdquo;
                 </p>
                 <span className="act-live-note">
-                  📍 Played live in-person at Monkey Cafe
+                  Live interactive session &amp; reflective Q&amp;A at Monkey Cafe
                 </span>
               </div>
             </div>
           </div>
 
           <div className="event-details">
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.35rem, 2.3vw, 2.1rem)', lineHeight: 0.95, textTransform: 'uppercase', margin: '0 0 1.2rem', letterSpacing: '-0.03em' }}>
-              Think you know yourself? Let&apos;s put that to the test.
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.35rem, 2.3vw, 2.1rem)', lineHeight: 0.98, textTransform: 'uppercase', margin: '0 0 1rem', letterSpacing: '-0.03em' }}>
+              Come with your opinions. Leave with a defined relationship status. Hopefully.
             </h3>
-            <p style={{ fontWeight: 800, fontSize: '0.82rem', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '1.8rem', color: 'var(--red)' }}>
-              LIMITED SEATS. UNCOMFORTABLE QUESTIONS. COME CURIOUS. LEAVE QUESTIONING YOURSELF.
+            <p style={{ fontWeight: 800, fontSize: '0.8rem', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '1.5rem', color: 'var(--red)' }}>
+              29 NOVEMBER 2026 • 4:00 PM - 6:00 PM • MONKEY CAFE
             </p>
             <div className="detail-list">
-              <div><span>WHEN</span><strong>31 October, 2026 (Halloween)</strong></div>
-              <div><span>TIME</span><strong>5:00 PM - 7:00 PM</strong></div>
+              <div><span>WHEN</span><strong>29 November, 2026 (Sunday)</strong></div>
+              <div><span>TIME</span><strong>4:00 PM - 6:00 PM</strong></div>
               <div>
                 <span>WHERE</span>
                 <strong>
                   <a href="https://maps.app.goo.gl/FfU7cUoVTsCa2y3f7" target="_blank" rel="noopener noreferrer" className="location-link">
-                    Monkey Cafe, Drive-in Road, Ahmedabad <ArrowUpRight size={13} />
+                    Monkey Cafe, Drive-in Cinema, Ahmedabad <ArrowUpRight size={13} />
                   </a>
                 </strong>
               </div>
-              <div><span>TICKET</span><strong>₹349/- (Includes Lecture, Debate, Game, Cafe F&amp;B, &amp; Goodies)</strong></div>
-              <div><span>FORMAT</span><strong>Expert Lecture + Moral Tribunal + Mafia Game + Live Ballot</strong></div>
+              <div><span>ENTRY</span><strong>₹299/- (Partially redeemable on cafe F&amp;B)</strong></div>
+              <div><span>FORMAT</span><strong>Live Debate + Lecture by Trapti Gandhi (Ekagra)</strong></div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <a href="https://forms.gle/KGG9pDwU8Vh5Xwmw6" target="_blank" rel="noopener noreferrer" className="button button-red" style={{ width: '100%' }}>
-                REGISTER NOW <ArrowUpRight size={17} />
+              <Link href="/m7" className="button button-red" style={{ width: '100%' }}>
+                ENTER LIVE M07 BALLOT <ArrowUpRight size={17} />
+              </Link>
+              <a href="https://www.instagram.com/hearmeout.amd" target="_blank" rel="noopener noreferrer" className="button button-black" style={{ width: '100%' }}>
+                RESERVE / DM @HEARMEOUT.AMD <ArrowUpRight size={17} />
               </a>
-              <Link href="/m6" className="button button-black" style={{ width: '100%' }}>
-                ENTER LIVE AUDIENCE BALLOT <ArrowUpRight size={17} />
-              </Link>
-              <Link href="/m6?tab=svo" className="button button-outline-black" style={{ width: '100%', borderColor: 'var(--red)', color: 'var(--red)' }}>
-                🧠 TAKE DR. HARSHIL&apos;S EXPERIMENT (PRE &amp; POST) <ArrowUpRight size={17} />
-              </Link>
             </div>
-            <p className="microcopy">Registrations are open now. Limited seats for honest minds.</p>
+            <p className="microcopy">Expect to challenge others, question yourself, and rethink how we connect.</p>
           </div>
         </div>
       </section>

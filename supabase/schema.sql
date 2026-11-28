@@ -37,13 +37,28 @@ values (
 on conflict (id) do update set
     status = 'closed';
 
--- Seed Motion 06 (Halloween Special - Active / Open)
+-- Seed Motion 06 (Halloween Special - Completed / Closed)
 insert into public.motions (id, title, option_yes, option_no, status)
 values (
     'm6',
     'WE ARE ALL EVIL: ARE WE MORAL BY NATURE OR BY SOCIAL FEAR?',
     'GOOD BY NATURE - Morality and empathy are who we truly are',
     'WE ARE ALL EVIL - Society & fear of consequences are all that keep us in check',
+    'closed'
+)
+on conflict (id) do update set
+    title = excluded.title,
+    option_yes = excluded.option_yes,
+    option_no = excluded.option_no,
+    status = excluded.status;
+
+-- Seed Motion 07 (What Are We, Anyways? - Active / Open)
+insert into public.motions (id, title, option_yes, option_no, status)
+values (
+    'm7',
+    'LABELS DON''T DEFINE RELATIONSHIPS, THEY LIMIT RELATIONSHIPS.',
+    'THEY LIMIT - Feelings don''t fit in boxes. Labels add pressure and rigid expectations.',
+    'THEY DEFINE - Labels bring clarity, security, and accountability to what we share.',
     'open'
 )
 on conflict (id) do update set

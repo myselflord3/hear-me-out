@@ -90,6 +90,7 @@ export function calculateTally(
   const opt1Count = votes.filter(
     (v) =>
       v.choice === option1Key ||
+      (option1Key === 'LIMIT' && v.choice === 'YES') ||
       (option1Key === 'MORAL' && (v.choice === 'GOOD' || v.choice === 'YES')) ||
       (option1Key === 'MOVIE' && v.choice === 'YES')
   ).length

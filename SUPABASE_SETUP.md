@@ -14,16 +14,16 @@ This voting system uses **Supabase** (PostgreSQL + Realtime + Presence + Auth) t
 If your Supabase project is already set up from M5, open your **SQL Editor** in Supabase and run this quick migration:
 
 ```sql
--- 1. Mark M5 as closed
-update public.motions set status = 'closed' where id = 'm5';
+-- 1. Mark M6 as closed
+update public.motions set status = 'closed' where id = 'm6';
 
--- 2. Seed Motion 06 (Halloween Special)
+-- 2. Seed Motion 07 (What Are We, Anyways?)
 insert into public.motions (id, title, option_yes, option_no, status)
 values (
-    'm6',
-    'WE ARE ALL EVIL: ARE WE MORAL BY NATURE OR BY SOCIAL FEAR?',
-    'GOOD BY NATURE - Morality and empathy are who we truly are',
-    'WE ARE ALL EVIL - Society & fear of consequences are all that keep us in check',
+    'm7',
+    'LABELS DON''T DEFINE RELATIONSHIPS, THEY LIMIT RELATIONSHIPS.',
+    'THEY LIMIT - Feelings don''t fit in boxes. Labels add pressure and rigid expectations.',
+    'THEY DEFINE - Labels bring clarity, security, and accountability to what we share.',
     'open'
 )
 on conflict (id) do update set

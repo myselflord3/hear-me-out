@@ -3,14 +3,14 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Hear Me Out - We Are All Evil | Halloween Special M06',
+  title: 'Hear Me Out - What Are We, Anyways? | M07',
   description:
-    "Hear Me Out presents We Are All Evil 🎭 Halloween Special. One expert, one battle of morals, one game of deception on 31 October 2026 at Monkey Cafe, Ahmedabad.",
+    'Hear Me Out is back on 29 November 2026 at Monkey Cafe, Ahmedabad. Debate: Labels don\'t define relationships, they limit relationships - followed by a lecture by psychologist Trapti Gandhi (Founder, Ekagra).',
   generator: 'v0.app',
   openGraph: {
-    title: 'Hear Me Out - We Are All Evil (M06 Halloween Special)',
+    title: 'Hear Me Out - What Are We, Anyways? (M07)',
     description:
-      'How good are you when no one is watching? An expert exploration with Dr. Harshil Vyas, a live moral debate, and a psychological Mafia game on 31 October 2026 at Monkey Cafe, Ahmedabad.',
+      'Labels, situationships, commitment, expectations. Join the live debate and lecture with Trapti Gandhi on 29 November, 4-6 PM at Monkey Cafe, Ahmedabad.',
     type: 'website',
   },
   icons: {

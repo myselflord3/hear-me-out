@@ -545,22 +545,20 @@ export default function Motion06HalloweenVotingPage() {
 
       {/* Main Live Stage */}
       <div className="event-stage-container">
-        {/* Ticket Registration Header Pill */}
+        {/* Next Motion Banner */}
         <div className="spooky-ticket-banner">
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.65rem' }}>
-            <span style={{ fontSize: '1.25rem' }}>🎃</span>
+            <span style={{ fontSize: '1.1rem' }}>✳</span>
             <span>
-              <strong>31 OCT • MONKEY CAFE:</strong> Hear Me Out: We Are All Evil (5-7 PM • ₹349/-)
+              <strong>NEXT MOTION (M07):</strong> What Are We, Anyways? (29 Nov • Monkey Cafe • 4-6 PM)
             </span>
           </div>
-          <a
-            href="https://forms.gle/KGG9pDwU8Vh5Xwmw6"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/m7"
             className="button button-small spooky-ticket-btn"
           >
-            CLAIM YOUR SEAT <ArrowUpRight size={13} />
-          </a>
+            GO TO M07 LIVE BALLOT <ArrowUpRight size={13} />
+          </Link>
         </div>
 
         {/* Database Unreachable Notice banner if Supabase project is paused */}

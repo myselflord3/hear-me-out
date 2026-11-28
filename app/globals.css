@@ -2804,3 +2804,166 @@ button { font: inherit; }
   justify-content: center;
   margin-top: 0.5rem;
 }
+
+/* ==============================================================================
+   MOTION 07: WHAT ARE WE, ANYWAYS? (EDITORIAL RELATIONSHIPS THEME)
+   ============================================================================== */
+
+.m7-theme {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.m7-info-strip {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.m7-info-strip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.m7-info-strip-text strong {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.m7-info-strip-text span {
+  font-size: 0.78rem;
+  color: #52525b;
+  font-weight: 600;
+}
+
+.m7-db-notice {
+  background: #fef3c7;
+  color: #92400e;
+  border: 2px solid #b45309;
+  padding: 0.85rem 1.2rem;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  line-height: 1.4;
+}
+
+.event-badge-m07 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.m7-motion-title {
+  line-height: 0.96 !important;
+}
+
+.m7-context-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.m7-context-card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.m7-logistics-card {
+  background: #fff6f4;
+}
+
+.m7-card-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--red);
+  text-transform: uppercase;
+}
+
+.m7-context-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.m7-speaker-line {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  margin: 0;
+  color: var(--ink);
+}
+
+.m7-card-copy {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #3f3f46;
+  margin: 0;
+}
+
+.m7-logistics-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.m7-logistics-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.m7-logistics-list li svg {
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+.m7-card-footnote {
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-style: italic;
+  color: #52525b;
+  margin: 0.5rem 0 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 820px) {
+  .m7-context-grid {
+    grid-template-columns: 1fr;
+  }
+  .m7-info-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

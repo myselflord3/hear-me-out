@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
     }
   }
   const paramNext = searchParams.get('next')
-  const next = (paramNext && paramNext !== '/') ? paramNext : (cookieReturnTo || '/m6')
+  const next = (paramNext && paramNext !== '/') ? paramNext : (cookieReturnTo || '/m7')
   const error = searchParams.get('error')
   const errorDescription = searchParams.get('error_description')
 
