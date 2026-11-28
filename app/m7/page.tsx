@@ -510,14 +510,18 @@ export default function Motion07LiveVotingPage() {
         )}
 
         {/* Hero Section: Live Viewer Count + Motion 07 */}
-        <section className="motion-headline-section">
+        <section className="motion-headline-section m7-hero">
           <div className="motion-meta-row">
             <PresenceBadge viewerCount={viewerCount} isConnected={connectionState === 'connected'} />
             <div className="event-badge-m07">
               <HeartHandshake size={13} />
-              <span>MOTION 07 • WHAT ARE WE, ANYWAYS?</span>
+              <span>MOTION 07 • RELATIONSHIPS &amp; LABELS</span>
             </div>
           </div>
+
+          <p className="m7-serif-kicker">
+            &ldquo;What are we, anyways?&rdquo;
+          </p>
 
           <h1 className="live-motion-title m7-motion-title">
             LABELS DON&apos;T DEFINE<br />
@@ -525,9 +529,25 @@ export default function Motion07LiveVotingPage() {
             THEY LIMIT THEM.
           </h1>
 
-          <p className="motion-subtitle">
-            Do labels bring clarity, security and accountability, or are we just putting feelings into boxes and expecting them to work?
+          <p className="motion-subtitle m7-subtitle">
+            Does calling someone &ldquo;partner&rdquo; fix commitment issues, or just give us new expectations to be disappointed by?
           </p>
+
+          {/* Subtle Editorial Text-Thread Strip (Non-interactive mood piece) */}
+          <div className="m7-chat-mood" aria-label="Situationship conversation mood">
+            <div className="m7-bubble m7-bubble-in">
+              <span>hey</span>
+              <small>overthinking this for 20 mins</small>
+            </div>
+            <div className="m7-bubble m7-bubble-out">
+              <span>so... what are we, anyways?</span>
+              <small>Read 11:42 PM</small>
+            </div>
+            <div className="m7-bubble m7-bubble-in">
+              <span>i&apos;m chill, it&apos;s not that deep</span>
+              <small>(narrator: it was)</small>
+            </div>
+          </div>
         </section>
 
         {/* Interactive Voting Station */}
