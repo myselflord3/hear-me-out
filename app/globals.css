@@ -2852,19 +2852,73 @@ button { font: inherit; }
   color: #fffaf9;
 }
 
+/* Aesthetic, Clearly Non-Clickable Live Results Readout on M07 */
+.m7-theme .live-results-card {
+  background: rgba(255, 250, 249, 0.78);
+  border: 1px solid rgba(34, 18, 23, 0.14);
+  border-top: 3px solid var(--red);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px -12px rgba(34, 18, 23, 0.12);
+  padding: clamp(1.4rem, 3.5vw, 2.1rem);
+  gap: 1.35rem;
+}
+
+.m7-theme .live-results-card .results-header {
+  border-bottom: 1px dashed rgba(34, 18, 23, 0.16);
+  padding-bottom: 0.75rem;
+}
+
+.m7-theme .live-results-card .results-eyebrow {
+  color: var(--red);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.m7-theme .live-results-card .live-tag {
+  background: #fce8ec;
+  color: var(--red);
+  border: 1px solid rgba(200, 35, 73, 0.25);
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+}
+
+.m7-theme .live-results-card .progress-track {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(34, 18, 23, 0.08);
+  border: none;
+  overflow: hidden;
+}
+
+.m7-theme .live-results-card .progress-fill {
+  border-radius: 999px;
+}
+
 .m7-theme .progress-fill.fill-yes {
-  background: var(--red);
+  background: linear-gradient(90deg, #c82349, #e14d6c);
 }
 
 .m7-theme .progress-fill.fill-no {
-  background: #221217;
+  background: linear-gradient(90deg, #221217, #4a2a33);
+}
+
+.m7-theme .live-results-card .choice-percent {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.m7-theme .live-results-card .results-footer {
+  border-top: 1px dashed rgba(34, 18, 23, 0.16);
+  padding-top: 0.75rem;
 }
 
 .m7-info-strip {
-  background: var(--paper);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--red);
-  padding: 0.9rem 1.25rem;
+  background: rgba(255, 250, 249, 0.85);
+  border: 1px solid rgba(34, 18, 23, 0.14);
+  border-radius: 14px;
+  padding: 0.85rem 1.2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2994,25 +3048,15 @@ button { font: inherit; }
   opacity: 0.9;
 }
 
-.m7-context-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 1.25rem;
-  margin-top: 1rem;
-}
-
-.m7-context-card {
-  background: var(--paper);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-  padding: 1.5rem;
+.m7-logistics-strip {
+  background: rgba(255, 240, 243, 0.65);
+  border: 1px solid rgba(34, 18, 23, 0.14);
+  border-radius: 16px;
+  padding: 1.35rem 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-}
-
-.m7-logistics-card {
-  background: #fff0f3;
+  margin-top: 0.5rem;
 }
 
 .m7-card-eyebrow {

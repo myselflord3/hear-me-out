@@ -519,10 +519,6 @@ export default function Motion07LiveVotingPage() {
             </div>
           </div>
 
-          <p className="m7-serif-kicker">
-            &ldquo;What are we, anyways?&rdquo;
-          </p>
-
           <h1 className="live-motion-title m7-motion-title">
             LABELS DON&apos;T DEFINE<br />
             <span className="highlight-text">RELATIONSHIPS,</span><br />
@@ -532,22 +528,6 @@ export default function Motion07LiveVotingPage() {
           <p className="motion-subtitle m7-subtitle">
             Does calling someone &ldquo;partner&rdquo; fix commitment issues, or just give us new expectations to be disappointed by?
           </p>
-
-          {/* Subtle Editorial Text-Thread Strip (Non-interactive mood piece) */}
-          <div className="m7-chat-mood" aria-label="Situationship conversation mood">
-            <div className="m7-bubble m7-bubble-in">
-              <span>hey</span>
-              <small>overthinking this for 20 mins</small>
-            </div>
-            <div className="m7-bubble m7-bubble-out">
-              <span>so... what are we, anyways?</span>
-              <small>Read 11:42 PM</small>
-            </div>
-            <div className="m7-bubble m7-bubble-in">
-              <span>i&apos;m chill, it&apos;s not that deep</span>
-              <small>(narrator: it was)</small>
-            </div>
-          </div>
         </section>
 
         {/* Interactive Voting Station */}
@@ -737,45 +717,32 @@ export default function Motion07LiveVotingPage() {
           />
         </section>
 
-        {/* Speaker & Session Context Card */}
-        <section className="m7-context-grid" aria-label="Lecture and event details">
-          <div className="m7-context-card">
-            <span className="m7-card-eyebrow">AFTER THE DEBATE • THE LECTURE</span>
-            <h3>What Are We, Anyways?</h3>
-            <p className="m7-speaker-line">
-              With <strong>Ms. Trapti Gandhi</strong> - Psychologist, Relationship Coach &amp; Founder of <strong>Ekagra</strong>
-            </p>
-            <p className="m7-card-copy">
-              From situationships to mixed signals, why we crave labels, fear ambiguity, overthink a &ldquo;hey&rdquo;, and still say &ldquo;I&apos;m chill, it&apos;s not that deep.&rdquo; Through Ekagra, Trapti works on helping people decode emotional patterns and build healthier relationships.
-            </p>
-          </div>
-
-          <div className="m7-context-card m7-logistics-card">
-            <span className="m7-card-eyebrow">SESSION DETAILS</span>
-            <ul className="m7-logistics-list">
-              <li>
-                <Calendar size={15} />
-                <span><strong>29 November, 2026</strong> (Sunday)</span>
-              </li>
-              <li>
-                <Clock size={15} />
-                <span><strong>4:00 PM - 6:00 PM</strong></span>
-              </li>
-              <li>
-                <MapPin size={15} />
-                <a href="https://maps.app.goo.gl/FfU7cUoVTsCa2y3f7" target="_blank" rel="noopener noreferrer" className="location-link">
-                  <strong>Monkey Cafe</strong>, Drive-in Cinema, Ahmedabad <ArrowUpRight size={12} />
-                </a>
-              </li>
-              <li>
-                <Ticket size={15} />
-                <span><strong>₹299/-</strong> (partially redeemable on food &amp; beverages)</span>
-              </li>
-            </ul>
-            <p className="m7-card-footnote">
-              Come with your opinions. Leave with a defined relationship status. Hopefully.
-            </p>
-          </div>
+        {/* Session Details Strip */}
+        <section className="m7-logistics-strip" aria-label="Event details">
+          <span className="m7-card-eyebrow">SESSION DETAILS</span>
+          <ul className="m7-logistics-list">
+            <li>
+              <Calendar size={15} />
+              <span><strong>29 November, 2026</strong> (Sunday)</span>
+            </li>
+            <li>
+              <Clock size={15} />
+              <span><strong>4:00 PM - 6:00 PM</strong></span>
+            </li>
+            <li>
+              <MapPin size={15} />
+              <a href="https://maps.app.goo.gl/FfU7cUoVTsCa2y3f7" target="_blank" rel="noopener noreferrer" className="location-link">
+                <strong>Monkey Cafe</strong>, Drive-in Cinema, Ahmedabad <ArrowUpRight size={12} />
+              </a>
+            </li>
+            <li>
+              <Ticket size={15} />
+              <span><strong>₹299/-</strong> (partially redeemable on food &amp; beverages)</span>
+            </li>
+          </ul>
+          <p className="m7-card-footnote">
+            Come with your opinions. Leave with a defined relationship status. Hopefully.
+          </p>
         </section>
 
         {/* Footer */}
