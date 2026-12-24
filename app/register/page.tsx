@@ -18,10 +18,15 @@ import {
   Ticket,
   Mic,
   Users,
+  Coffee,
+  Flame,
+  MessageSquare,
+  Smartphone,
 } from 'lucide-react'
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client'
 
 const UPI_NUMBER = '9313645763'
+const UPI_DEEP_LINK = `upi://pay?pa=${UPI_NUMBER}@upi&pn=${encodeURIComponent('Hear Me Out')}&am=400&cu=INR&tn=${encodeURIComponent('Hear Me Out M08 Registration')}`
 const FEE_AMOUNT = 400
 
 const STAND_OPTIONS = [
@@ -281,14 +286,14 @@ export default function Motion08RegisterPage() {
           <>
             <section className="reg-hero">
               <div className="event-badge-m08">
-                <span>M08 • 27 DECEMBER 2026</span>
+                <span>M08 • 27 DECEMBER 2026 • LIMITED SEATS</span>
               </div>
               <h1 className="reg-title">
-                RESERVE YOUR SEAT.<br />
-                <span>RESOLUTIONS ARE ILLUSIONS.</span>
+                ONE LAST ARGUMENT<br />
+                <span>BEFORE JANUARY 1.</span>
               </h1>
               <p className="reg-intro">
-                New year, new promises, same old habits? Join our final debate of the year at Monkey Cafe.
+                New year, new promises, same old habits? Skip the small talk this Sunday and step into a room where everyone actually has something real to say.
               </p>
 
               <div className="reg-quick-meta">
@@ -296,6 +301,37 @@ export default function Motion08RegisterPage() {
                 <span><Clock size={14} /> 4:00 PM - 6:00 PM</span>
                 <span><MapPin size={14} /> Monkey Cafe, Drive-in Rd</span>
                 <span><Ticket size={14} /> ₹400/- (partly redeemable)</span>
+              </div>
+
+              {/* Value Breakdown: Why ₹400/- is worth it */}
+              <div className="reg-value-box">
+                <div className="reg-value-header">
+                  <strong>WHAT YOUR ₹400/- GETS YOU</strong>
+                  <span>10 Speaker Spots • Limited Room</span>
+                </div>
+                <div className="reg-value-grid">
+                  <div className="reg-value-item">
+                    <Coffee size={16} />
+                    <div>
+                      <strong>Cafe Food &amp; Drinks Included</strong>
+                      <small>Partially redeemable on F&amp;B at Monkey Cafe during the evening.</small>
+                    </div>
+                  </div>
+                  <div className="reg-value-item">
+                    <Flame size={16} />
+                    <div>
+                      <strong>2 Hours of Live Unfiltered Debate</strong>
+                      <small>Two opposing teams, sharp rebuttals &amp; unexpected plot-twist scenarios.</small>
+                    </div>
+                  </div>
+                  <div className="reg-value-item">
+                    <MessageSquare size={16} />
+                    <div>
+                      <strong>Speak Up or Jump In From the Floor</strong>
+                      <small>Zero debating experience needed. Bring an opinion, leave questioning yourself.</small>
+                    </div>
+                  </div>
+                </div>
               </div>
             </section>
 
@@ -427,7 +463,18 @@ export default function Motion08RegisterPage() {
 
                 <div className="reg-upi-box">
                   <div className="reg-upi-info">
-                    <span className="reg-upi-label">PAY VIA UPI NUMBER (GPAY / PHONEPE / PAYTM)</span>
+                    <span className="reg-upi-label">ONE-TAP UPI PAYMENT (₹{FEE_AMOUNT}/-)</span>
+
+                    <a href={UPI_DEEP_LINK} className="button button-black reg-upi-pay-btn">
+                      <Smartphone size={17} />
+                      <span>PAY ₹{FEE_AMOUNT}/- IN UPI APP (GPAY / PHONEPE / PAYTM)</span>
+                      <ArrowUpRight size={15} />
+                    </a>
+
+                    <div className="reg-upi-divider">
+                      <span>OR PAY TO UPI NUMBER</span>
+                    </div>
+
                     <div className="reg-upi-number-row">
                       <strong className="reg-upi-number">{UPI_NUMBER}</strong>
                       <button
@@ -441,13 +488,13 @@ export default function Motion08RegisterPage() {
                           </>
                         ) : (
                           <>
-                            <Copy size={14} /> Copy
+                            <Copy size={14} /> Copy Number
                           </>
                         )}
                       </button>
                     </div>
                     <small className="reg-upi-note">
-                      Registration fee: <strong>₹{FEE_AMOUNT}/-</strong> (partially redeemable on F&amp;B at Monkey Cafe)
+                      On desktop or if the app button doesn&apos;t open, copy <strong>{UPI_NUMBER}</strong> and pay ₹{FEE_AMOUNT}/- in any UPI app, then upload your screenshot below.
                     </small>
                   </div>
                 </div>

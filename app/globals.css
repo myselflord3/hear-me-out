@@ -3452,6 +3452,106 @@ button { font: inherit; }
   color: var(--red);
 }
 
+.reg-value-box {
+  width: 100%;
+  background: var(--paper);
+  border: 1.5px solid rgba(20, 23, 31, 0.16);
+  border-left: 4px solid var(--red);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.reg-value-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.reg-value-header strong {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.reg-value-header span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--red);
+  text-transform: uppercase;
+}
+
+.reg-value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .reg-value-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reg-value-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.reg-value-item svg {
+  color: var(--red);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.reg-value-item strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+
+.reg-value-item small {
+  display: block;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: #525866;
+}
+
+.reg-upi-pay-btn {
+  width: 100%;
+  border-radius: 10px;
+  padding: 0.95rem 1rem;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.reg-upi-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.25rem 0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #71717a;
+}
+
+.reg-upi-divider::before,
+.reg-upi-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(20, 23, 31, 0.14);
+}
+
 .reg-form {
   display: flex;
   flex-direction: column;
