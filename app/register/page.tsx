@@ -197,6 +197,22 @@ export default function Motion08RegisterPage() {
         return
       }
 
+      // Trigger email notification to organizers (non-blocking)
+      fetch('/api/register/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          whatsappNumber: whatsappNumber.trim(),
+          stand: stand || null,
+          role,
+          openingStatement: openingStatement.trim() || null,
+          suggestedTopic: suggestedTopic.trim() || null,
+          paymentScreenshot: screenshotPreview,
+          amountInr: FEE_AMOUNT,
+        }),
+      }).catch((notifyErr) => console.warn('Email notify skipped:', notifyErr))
+
       setSubmittedRecord({
         fullName: fullName.trim(),
         whatsappNumber: whatsappNumber.trim(),
