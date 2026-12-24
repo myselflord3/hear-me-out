@@ -80,28 +80,35 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: fromAddress,
-        to: NOTIFY_RECIPIENTS,
-        subject: `[Hear Me Out M08] New ${role}: ${fullName}`,
-        html: htmlBody,
-        attachments,
-      }),
-    })
+    // Send per-recipient so an unverified address on Resend's free tier
+    // does not block delivery to the verified Resend account email.
+    const results = await Promise.all(
+      NOTIFY_RECIPIENTS.map(async (recipient) => {
+        const res = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: fromAddress,
+            to: [recipient],
+            subject: `[Hear Me Out M08] New ${role}: ${fullName}`,
+            html: htmlBody,
+            attachments,
+          }),
+        })
+        return { recipient, ok: res.ok, status: res.status, body: res.ok ? null : await res.text() }
+      })
+    )
 
-    if (!res.ok) {
-      const errText = await res.text()
-      console.error('Resend email error:', errText)
-      return NextResponse.json({ sent: false, error: errText }, { status: 500 })
+    const anySent = results.some((r) => r.ok)
+    if (!anySent) {
+      console.error('Resend email errors:', results)
+      return NextResponse.json({ sent: false, results }, { status: 500 })
     }
 
-    return NextResponse.json({ sent: true })
+    return NextResponse.json({ sent: true, results })
   } catch (err: any) {
     console.error('Notify route error:', err)
     return NextResponse.json({ sent: false, error: err?.message }, { status: 500 })
