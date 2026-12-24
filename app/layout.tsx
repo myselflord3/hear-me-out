@@ -3,14 +3,14 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Hear Me Out - What Are We, Anyways? | M07',
+  title: 'Hear Me Out - Resolutions are Illusions | M08',
   description:
-    'Hear Me Out is back on 29 November 2026 at Monkey Cafe, Ahmedabad. Debate: Labels don\'t define relationships, they limit relationships - followed by a lecture by psychologist Trapti Gandhi (Founder, Ekagra).',
+    'Join Hear Me Out on 27 December 2026 at Monkey Cafe, Ahmedabad for our final debate of the year: Resolutions are Illusions. New year, new promises, same old habits?',
   generator: 'v0.app',
   openGraph: {
-    title: 'Hear Me Out - What Are We, Anyways? (M07)',
+    title: 'Hear Me Out - Resolutions are Illusions (M08)',
     description:
-      'Labels, situationships, commitment, expectations. Join the live debate and lecture with Trapti Gandhi on 29 November, 4-6 PM at Monkey Cafe, Ahmedabad.',
+      'Final debate of the year on 27 December, 4-6 PM at Monkey Cafe, Ahmedabad. Two opposing teams, rebuttals, unexpected scenarios, and audience participation.',
     type: 'website',
   },
   icons: {

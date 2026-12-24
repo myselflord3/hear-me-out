@@ -52,13 +52,28 @@ on conflict (id) do update set
     option_no = excluded.option_no,
     status = excluded.status;
 
--- Seed Motion 07 (What Are We, Anyways? - Active / Open)
+-- Seed Motion 07 (What Are We, Anyways? - Completed / Closed)
 insert into public.motions (id, title, option_yes, option_no, status)
 values (
     'm7',
     'LABELS DON''T DEFINE RELATIONSHIPS, THEY LIMIT RELATIONSHIPS.',
     'THEY LIMIT - Feelings don''t fit in boxes. Labels add pressure and rigid expectations.',
     'THEY DEFINE - Labels bring clarity, security, and accountability to what we share.',
+    'closed'
+)
+on conflict (id) do update set
+    title = excluded.title,
+    option_yes = excluded.option_yes,
+    option_no = excluded.option_no,
+    status = excluded.status;
+
+-- Seed Motion 08 (Resolutions are Illusions - Active / Open)
+insert into public.motions (id, title, option_yes, option_no, status)
+values (
+    'm8',
+    'RESOLUTIONS ARE ILLUSIONS.',
+    'ILLUSIONS - Socially accepted delusions. Same old habits, new calendar.',
+    'GENUINE - Real attempts at self-improvement, even if we stumble along the way.',
     'open'
 )
 on conflict (id) do update set

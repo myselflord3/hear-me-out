@@ -3141,3 +3141,239 @@ button { font: inherit; }
     align-self: flex-end;
   }
 }
+
+/* ==============================================================================
+   MOTION 08: RESOLUTIONS ARE ILLUSIONS (YEAR-END EDITORIAL THEME)
+   ============================================================================== */
+
+.m8-theme {
+  --ink: #14171f;
+  --cream: #f5f3ee;
+  --paper: #fcfbf8;
+  --red: #d93829;
+  --line: rgba(20, 23, 31, 0.16);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(217, 56, 41, 0.06) 0%, transparent 42%),
+    radial-gradient(circle at 88% 30%, rgba(20, 23, 31, 0.05) 0%, transparent 45%),
+    var(--cream);
+  color: var(--ink);
+}
+
+.m8-theme .event-top-bar {
+  background: rgba(252, 251, 248, 0.92);
+  border-bottom: 1.5px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.m8-theme .vote-choice-card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.m8-theme .vote-choice-card.choice-yes.is-active-vote {
+  background: #fff3f1;
+  border-color: var(--red);
+  box-shadow: 6px 6px 0 var(--red);
+}
+
+.m8-theme .vote-choice-card.choice-no.is-active-vote {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  box-shadow: 6px 6px 0 var(--red);
+}
+
+.m8-theme .vote-choice-card.choice-no.is-active-vote .choice-main-text,
+.m8-theme .vote-choice-card.choice-no.is-active-vote .active-text {
+  color: var(--paper);
+}
+
+.m8-theme .live-results-card {
+  background: rgba(252, 251, 248, 0.85);
+  border: 1px solid rgba(20, 23, 31, 0.14);
+  border-top: 3px solid var(--red);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px -12px rgba(20, 23, 31, 0.1);
+  padding: clamp(1.4rem, 3.5vw, 2.1rem);
+  gap: 1.35rem;
+}
+
+.m8-theme .live-results-card .results-header {
+  border-bottom: 1px dashed rgba(20, 23, 31, 0.16);
+  padding-bottom: 0.75rem;
+}
+
+.m8-theme .live-results-card .results-eyebrow {
+  color: var(--red);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.m8-theme .live-results-card .live-tag {
+  background: #fdeceb;
+  color: var(--red);
+  border: 1px solid rgba(217, 56, 41, 0.25);
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+}
+
+.m8-theme .live-results-card .progress-track {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(20, 23, 31, 0.08);
+  border: none;
+  overflow: hidden;
+}
+
+.m8-theme .live-results-card .progress-fill {
+  border-radius: 999px;
+}
+
+.m8-theme .progress-fill.fill-yes {
+  background: linear-gradient(90deg, #d93829, #f05a4c);
+}
+
+.m8-theme .progress-fill.fill-no {
+  background: linear-gradient(90deg, #14171f, #394052);
+}
+
+.m8-theme .live-results-card .choice-percent {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.m8-theme .live-results-card .results-footer {
+  border-top: 1px dashed rgba(20, 23, 31, 0.16);
+  padding-top: 0.75rem;
+}
+
+.m8-info-strip {
+  background: rgba(252, 251, 248, 0.9);
+  border: 1px solid rgba(20, 23, 31, 0.14);
+  border-radius: 14px;
+  padding: 0.85rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.m8-info-strip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.m8-info-strip-text strong {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.m8-info-strip-text span {
+  font-size: 0.78rem;
+  color: #525866;
+  font-weight: 600;
+}
+
+.m8-db-notice {
+  background: #fef3c7;
+  color: #92400e;
+  border: 2px solid #b45309;
+  padding: 0.85rem 1.2rem;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  line-height: 1.4;
+}
+
+.event-badge-m08 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #fdeceb;
+  color: var(--red);
+  border: 1.5px solid var(--red);
+  padding: 0.32rem 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.m8-hero {
+  gap: 0.85rem;
+}
+
+.m8-motion-title {
+  line-height: 0.96 !important;
+}
+
+.m8-subtitle {
+  max-width: 620px;
+  color: #3f4552;
+}
+
+.m8-logistics-strip {
+  background: rgba(252, 251, 248, 0.85);
+  border: 1px solid rgba(20, 23, 31, 0.14);
+  border-radius: 16px;
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.m8-card-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--red);
+  text-transform: uppercase;
+}
+
+.m8-logistics-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.m8-logistics-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.m8-logistics-list li svg {
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+.m8-card-footnote {
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-style: italic;
+  color: #525866;
+  margin: 0.5rem 0 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 820px) {
+  .m8-info-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

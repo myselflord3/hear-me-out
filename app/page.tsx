@@ -36,7 +36,10 @@ const reels: ReelItem[] = [
   },
 ]
 
+const M8_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeEKuIYpuhLFj4PFbN-Ff9stTfwTPJOW_XEem3wOJ_o2dA61g/viewform'
+
 const archive = [
+  { number: 'M07', title: 'Labels don\'t define relationships, they limit them', date: '29th November', href: '/m7' },
   { number: 'M06', title: 'Hear Me Out: We Are All Evil', date: '31st October', href: '/m6' },
   { number: 'M05', title: 'Hear Me Out: Movie or Experience?', date: '10th October', href: '/m5' },
   { number: 'M04', title: 'Does celebrity worship have gone too far?', date: '19th September', href: '/m4' },
@@ -197,7 +200,7 @@ export default function Page() {
     if (typeof window === 'undefined') return
     const params = new URLSearchParams(window.location.search)
     const code = params.get('code')
-    const returnTo = localStorage.getItem('hmo_auth_return_to') || '/m7'
+    const returnTo = localStorage.getItem('hmo_auth_return_to') || '/m8'
     
     if (code) {
       localStorage.removeItem('hmo_auth_return_to')
@@ -217,14 +220,14 @@ export default function Page() {
       <header className="site-header">
         <BrandMark />
         <nav className={menuOpen ? 'nav-links is-open' : 'nav-links'} aria-label="Main navigation">
-          <a href="#m07" onClick={() => setMenuOpen(false)}>M07</a>
-          <Link href="/m7" onClick={() => setMenuOpen(false)}>Live Vote</Link>
+          <a href="#m08" onClick={() => setMenuOpen(false)}>M08</a>
+          <Link href="/m8" onClick={() => setMenuOpen(false)}>Live Vote</Link>
           <a href="#why" onClick={() => setMenuOpen(false)}>Why we meet</a>
           <a href="#archive" onClick={() => setMenuOpen(false)}>Archive</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
         <div className="header-actions">
-          <Link href="/m7" className="button button-small button-black">Live Ballot <ArrowUpRight size={15} /></Link>
+          <a href={M8_FORM_URL} target="_blank" rel="noopener noreferrer" className="button button-small button-black">Register <ArrowUpRight size={15} /></a>
           <button className="menu-button" onClick={() => setMenuOpen((value) => !value)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -233,102 +236,102 @@ export default function Page() {
 
       <section className="hero section-pad">
         <div className="hero-copy">
-          <p className="eyebrow"><CircleDot size={12} fill="currentColor" /> An Ahmedabad community for curious people • Vol. 07</p>
+          <p className="eyebrow"><CircleDot size={12} fill="currentColor" /> An Ahmedabad community for curious people • Vol. 08</p>
           <h1>Say it<br /><span>out</span><i>.</i></h1>
-          <p className="hero-intro">A room for ideas, opinions, and the conversations we usually keep in our heads. This Sunday, we put modern relationships under the microscope.</p>
-          <a href="#m07" className="button button-red">See what&apos;s next <ArrowDown size={18} /></a>
+          <p className="hero-intro">A room for ideas, opinions, and the conversations we usually keep in our heads. Our final debate of the year before we pretend everything changes on January 1.</p>
+          <a href="#m08" className="button button-red">See what&apos;s next <ArrowDown size={18} /></a>
         </div>
         <div className="hero-poster" aria-label="A typographic poster for the Hear Me Out community">
-          <div className="poster-sticker">WHAT<br />ARE<br />WE?</div>
+          <div className="poster-sticker">NEW<br />YEAR<br />MYTH?</div>
           <div className="poster-word">HEAR<br /><span>ME</span><br />OUT</div>
           <div className="poster-doodle">✳</div>
-          <p className="poster-caption">come with opinions.<br />leave with clarity. hopefully.</p>
+          <p className="poster-caption">come curious.<br />leave questioning yourself.</p>
         </div>
-        <div className="hero-note">Vol. 07 <span>•</span> 29 Nov 2026 <span>•</span> Ahmedabad, India</div>
+        <div className="hero-note">Vol. 08 <span>•</span> 27 Dec 2026 <span>•</span> Ahmedabad, India</div>
       </section>
 
       <section className="marquee" aria-label="Community statement">
-        <div className="marquee-track">HEAR ME OUT IS BACK <span>✳</span> WHAT ARE WE, ANYWAYS? <span>•</span> LABELS: CLARITY OR CAGE? <span>✳</span> WITH TRAPTI GANDHI (EKAGRA) <span>•</span> 29 NOV, MONKEY CAFE <span>✳</span></div>
+        <div className="marquee-track">HEAR ME OUT: RESOLUTIONS ARE ILLUSIONS <span>✳</span> NEW YEAR, NEW PROMISES, SAME OLD HABITS? <span>•</span> FINAL DEBATE OF THE YEAR <span>✳</span> 10 SPEAKERS + LIVE AUDIENCE <span>•</span> 27 DEC, MONKEY CAFE <span>✳</span></div>
       </section>
 
-      <section id="m07" className="event-section section-pad">
-        <div className="section-label"><span>01</span><span>The Next Motion • M07</span></div>
+      <section id="m08" className="event-section section-pad">
+        <div className="section-label"><span>01</span><span>The Next Motion • M08</span></div>
         <div className="event-grid">
           <div>
-            <p className="eyebrow red-text">M07 / 29 NOVEMBER 2026 / SUNDAY • 4-6 PM</p>
-            <h2>What Are We,<br /><em>Anyways?</em></h2>
+            <p className="eyebrow red-text">M08 / 27 DECEMBER 2026 / SUNDAY • 4:00 PM - 6:00 PM</p>
+            <h2>Resolutions<br />are <em>Illusions.</em></h2>
 
             <div style={{ margin: '1.5rem 0 1.25rem', maxWidth: '460px' }}>
               <p style={{ fontSize: '1.05rem', lineHeight: 1.4, fontWeight: 800, margin: '0 0 0.65rem' }}>
-                Does calling someone &ldquo;partner&rdquo; magically fix commitment issues, or just give us new expectations to be disappointed by?
+                New year, new promises, same old habits?
               </p>
               <p style={{ fontSize: '0.88rem', lineHeight: 1.5, opacity: 0.85, margin: 0 }}>
-                Labels, situationships, mixed signals, expectations. We want connection, but we also want freedom. So why does not knowing where we stand feel so uncomfortable?
+                Join us for our final debate of the year as we question whether New Year resolutions are genuine attempts at self-improvement or just socially accepted delusions.
               </p>
             </div>
 
-            {/* The 2 Core Parts */}
+            {/* Participation Modes */}
             <div className="acts-grid-wrapper">
               <div className="act-card-item">
                 <div className="act-card-top">
-                  <span className="act-number-tag">01 / THE DEBATE</span>
-                  <span className="act-badge-pill">Live Motion</span>
+                  <span className="act-number-tag">01 / AS A SPEAKER</span>
+                  <span className="act-badge-pill">10 Speakers Only</span>
                 </div>
-                <strong className="act-speaker-badge">Labels don&apos;t define relationships, they limit relationships.</strong>
+                <strong className="act-speaker-badge">Get on stage &amp; challenge the opposing team.</strong>
                 <p className="act-desc-text">
-                  Do labels bring clarity, security and accountability, or are we just putting feelings into boxes and expecting them to work?
+                  Defend your perspective through rebuttals and unexpected scenarios. Accepting only 10 speakers, first-come, first-served. No prior debating experience needed.
                 </p>
-                <Link href="/m7" className="act-action-link">
-                  Cast Your Vote on Motion 07 →
-                </Link>
+                <a href={M8_FORM_URL} target="_blank" rel="noopener noreferrer" className="act-action-link">
+                  Register as Speaker or Audience →
+                </a>
               </div>
 
               <div className="act-card-item">
                 <div className="act-card-top">
-                  <span className="act-number-tag">02 / THE LECTURE</span>
-                  <span className="act-badge-pill">Psychology &amp; Relationships</span>
+                  <span className="act-number-tag">02 / AS AUDIENCE</span>
+                  <span className="act-badge-pill">Debate + Live Vote</span>
                 </div>
-                <strong className="act-speaker-badge">Ms. Trapti Gandhi • Psychologist, Relationship Coach &amp; Founder of Ekagra</strong>
+                <strong className="act-speaker-badge">Watch the debate, join interactive rounds &amp; have your say.</strong>
                 <p className="act-desc-text">
-                  From situationships to mixed signals: why we crave labels, fear ambiguity, overthink a &ldquo;hey&rdquo;, and still say &ldquo;I&apos;m chill, it&apos;s not that deep.&rdquo;
+                  Two opposing teams, heated arguments, fun conversations, and fresh perspectives. Bring your opinions and an open mind.
                 </p>
-                <span className="act-live-note">
-                  Live interactive session &amp; reflective Q&amp;A at Monkey Cafe
-                </span>
+                <Link href="/m8" className="act-action-link">
+                  Cast Your Vote on Motion 08 →
+                </Link>
               </div>
             </div>
           </div>
 
           <div className="event-details">
             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.35rem, 2.3vw, 2.1rem)', lineHeight: 0.98, textTransform: 'uppercase', margin: '0 0 1rem', letterSpacing: '-0.03em' }}>
-              Come with your opinions. Leave with a defined relationship status. Hopefully.
+              Let&apos;s end the year with one last argument before we pretend everything changes on January 1.
             </h3>
             <p style={{ fontWeight: 800, fontSize: '0.8rem', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '1.5rem', color: 'var(--red)' }}>
-              29 NOVEMBER 2026 • 4:00 PM - 6:00 PM • MONKEY CAFE
+              LIMITED SEATS. UNCOMFORTABLE QUESTIONS. COME CURIOUS. LEAVE QUESTIONING YOURSELF.
             </p>
             <div className="detail-list">
-              <div><span>WHEN</span><strong>29 November, 2026 (Sunday)</strong></div>
+              <div><span>WHEN</span><strong>27 December, 2026 (Sunday)</strong></div>
               <div><span>TIME</span><strong>4:00 PM - 6:00 PM</strong></div>
               <div>
                 <span>WHERE</span>
                 <strong>
                   <a href="https://maps.app.goo.gl/FfU7cUoVTsCa2y3f7" target="_blank" rel="noopener noreferrer" className="location-link">
-                    Monkey Cafe, Drive-in Cinema, Ahmedabad <ArrowUpRight size={13} />
+                    Monkey Cafe, Drive-in Road, Ahmedabad <ArrowUpRight size={13} />
                   </a>
                 </strong>
               </div>
-              <div><span>ENTRY</span><strong>₹299/- (Partially redeemable on cafe F&amp;B)</strong></div>
-              <div><span>FORMAT</span><strong>Live Debate + Lecture by Trapti Gandhi (Ekagra)</strong></div>
+              <div><span>ENTRY</span><strong>₹400/- (Partially redeemable on F&amp;B at cafe)</strong></div>
+              <div><span>FORMAT</span><strong>2 Opposing Teams + Rebuttals + Interactive Audience Rounds</strong></div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <Link href="/m7" className="button button-red" style={{ width: '100%' }}>
-                ENTER LIVE M07 BALLOT <ArrowUpRight size={17} />
-              </Link>
-              <a href="https://www.instagram.com/hearmeout.amd" target="_blank" rel="noopener noreferrer" className="button button-black" style={{ width: '100%' }}>
-                RESERVE / DM @HEARMEOUT.AMD <ArrowUpRight size={17} />
+              <a href={M8_FORM_URL} target="_blank" rel="noopener noreferrer" className="button button-red" style={{ width: '100%' }}>
+                REGISTER NOW <ArrowUpRight size={17} />
               </a>
+              <Link href="/m8" className="button button-black" style={{ width: '100%' }}>
+                ENTER LIVE M08 BALLOT <ArrowUpRight size={17} />
+              </Link>
             </div>
-            <p className="microcopy">Expect to challenge others, question yourself, and rethink how we connect.</p>
+            <p className="microcopy">Only 10 speaker spots available (first-come, first-served). Open to everyone.</p>
           </div>
         </div>
       </section>
