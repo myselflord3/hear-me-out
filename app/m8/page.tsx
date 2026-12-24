@@ -492,14 +492,12 @@ export default function Motion08LiveVotingPage() {
             <strong>SUNDAY, 27 DEC • 4-6 PM • MONKEY CAFE</strong>
             <span>Final Debate of the Year • ₹400/- (partially redeemable on F&amp;B)</span>
           </div>
-          <a
-            href={M8_FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/register"
             className="button button-small button-red"
           >
             REGISTER NOW <ArrowUpRight size={13} />
-          </a>
+          </Link>
         </div>
 
         {/* Database Unreachable Notice */}

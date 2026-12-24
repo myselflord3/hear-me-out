@@ -31,6 +31,28 @@ on conflict (id) do update set
     option_yes = excluded.option_yes,
     option_no = excluded.option_no,
     status = excluded.status;
+
+-- 3. Create Registrations Table (Custom Registration & UPI Payment)
+create table if not exists public.registrations (
+    id uuid primary key default gen_random_uuid(),
+    motion_id text not null default 'm8',
+    full_name text not null,
+    whatsapp_number text not null,
+    stand text,
+    role text not null check (role in ('Speaker', 'Audience')),
+    opening_statement text,
+    payment_screenshot text not null,
+    suggested_topic text,
+    amount_inr int not null default 400,
+    status text not null default 'pending_verification',
+    created_at timestamp with time zone default timezone('utc'::text, now()) not null
+);
+
+alter table public.registrations enable row level security;
+drop policy if exists "Allow anyone to submit registration" on public.registrations;
+create policy "Allow anyone to submit registration" on public.registrations for insert with check (true);
+drop policy if exists "Allow authenticated read registrations" on public.registrations;
+create policy "Allow authenticated read registrations" on public.registrations for select to authenticated using (true);
 ```
 
 ---

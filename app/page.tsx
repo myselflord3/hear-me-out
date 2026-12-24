@@ -227,7 +227,7 @@ export default function Page() {
           <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
         <div className="header-actions">
-          <a href={M8_FORM_URL} target="_blank" rel="noopener noreferrer" className="button button-small button-black">Register <ArrowUpRight size={15} /></a>
+          <Link href="/register" className="button button-small button-black">Register <ArrowUpRight size={15} /></Link>
           <button className="menu-button" onClick={() => setMenuOpen((value) => !value)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -281,9 +281,9 @@ export default function Page() {
                 <p className="act-desc-text">
                   Defend your perspective through rebuttals and unexpected scenarios. Accepting only 10 speakers, first-come, first-served. No prior debating experience needed.
                 </p>
-                <a href={M8_FORM_URL} target="_blank" rel="noopener noreferrer" className="act-action-link">
+                <Link href="/register?role=Speaker" className="act-action-link">
                   Register as Speaker or Audience →
-                </a>
+                </Link>
               </div>
 
               <div className="act-card-item">
@@ -324,9 +324,9 @@ export default function Page() {
               <div><span>FORMAT</span><strong>2 Opposing Teams + Rebuttals + Interactive Audience Rounds</strong></div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <a href={M8_FORM_URL} target="_blank" rel="noopener noreferrer" className="button button-red" style={{ width: '100%' }}>
+              <Link href="/register" className="button button-red" style={{ width: '100%' }}>
                 REGISTER NOW <ArrowUpRight size={17} />
-              </a>
+              </Link>
               <Link href="/m8" className="button button-black" style={{ width: '100%' }}>
                 ENTER LIVE M08 BALLOT <ArrowUpRight size={17} />
               </Link>
