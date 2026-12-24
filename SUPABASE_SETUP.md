@@ -9,9 +9,9 @@ This voting system uses **Supabase** (PostgreSQL + Realtime + Presence + Auth) t
 
 ---
 
-## ⚡ Quick M6 Database Migration (Run in Supabase SQL Editor)
+## ⚡ Quick M08 Database Migration (Run in Supabase SQL Editor)
 
-If your Supabase project is already set up from M5, open your **SQL Editor** in Supabase and run this quick migration:
+If your Supabase project is already set up from previous motions, open your **SQL Editor** in Supabase and run only this snippet:
 
 ```sql
 -- 1. Mark M7 as closed
@@ -31,11 +31,14 @@ on conflict (id) do update set
     option_yes = excluded.option_yes,
     option_no = excluded.option_no,
     status = excluded.status;
+```
 
--- 3. Ensure votes table allows flexible options (MORAL, EVIL, MOVIE, EXPERIENCE)
-alter table public.votes drop constraint if exists votes_choice_check;
+---
 
--- 4. Create SVO Experiment Table (Dr. Harshil's Study)
+## (Optional) M6 SVO Experiment Table (Already created if you ran M6 setup)
+
+```sql
+-- Create SVO Experiment Table (Dr. Harshil's Study)
 create table if not exists public.svo_responses (
     id uuid primary key default gen_random_uuid(),
     motion_id text not null default 'm6',
@@ -54,9 +57,10 @@ create table if not exists public.svo_responses (
 );
 
 alter table public.svo_responses enable row level security;
+drop policy if exists "Allow public read access to svo_responses" on public.svo_responses;
 create policy "Allow public read access to svo_responses" on public.svo_responses for select using (true);
+drop policy if exists "Allow all users to submit svo_responses" on public.svo_responses;
 create policy "Allow all users to submit svo_responses" on public.svo_responses for all using (true) with check (true);
-alter publication supabase_realtime add table public.svo_responses;
 ```
 
 ---

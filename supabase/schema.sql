@@ -177,10 +177,12 @@ create table if not exists public.svo_responses (
 
 alter table public.svo_responses enable row level security;
 
+drop policy if exists "Allow public read access to svo_responses" on public.svo_responses;
 create policy "Allow public read access to svo_responses"
     on public.svo_responses for select
     using (true);
 
+drop policy if exists "Allow all users to submit svo_responses" on public.svo_responses;
 create policy "Allow all users to submit svo_responses"
     on public.svo_responses for all
     using (true)
