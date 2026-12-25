@@ -1,10 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
+import nodemailer from 'nodemailer'
 
-const NOTIFY_RECIPIENTS = [
-  'myselflord3@gmail.com',
-  'adewangi02@gmail.com',
-  'tanmay.d.kashyap@gmail.com',
-]
+const DIRECT_RECIPIENTS = ['adewangi02@gmail.com', 'tanmay.d.kashyap@gmail.com']
 
 export async function POST(req: NextRequest) {
   try {
@@ -19,14 +16,6 @@ export async function POST(req: NextRequest) {
       paymentScreenshot,
       amountInr = 400,
     } = body
-
-    const apiKey = process.env.RESEND_API_KEY
-    if (!apiKey) {
-      console.warn('RESEND_API_KEY is not configured; skipping email notification.')
-      return NextResponse.json({ sent: false, reason: 'RESEND_API_KEY not configured' })
-    }
-
-    const fromAddress = process.env.RESEND_FROM_EMAIL || 'Hear Me Out <onboarding@resend.dev>'
 
     const htmlBody = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; color: #14171f;">
@@ -73,46 +62,72 @@ export async function POST(req: NextRequest) {
       </div>
     `
 
-    const attachments: Array<{ filename: string; content: string }> = []
+    const safeFilename = `payment-${String(fullName || 'guest')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')}.jpg`
+
+    let base64Data: string | null = null
     if (typeof paymentScreenshot === 'string' && paymentScreenshot.startsWith('data:image/')) {
-      const base64Data = paymentScreenshot.split(',')[1]
-      if (base64Data) {
-        attachments.push({
-          filename: `payment-${fullName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.jpg`,
-          content: base64Data,
-        })
-      }
+      base64Data = paymentScreenshot.split(',')[1] || null
     }
 
-    // Send per-recipient so an unverified address on Resend's free tier
-    // does not block delivery to the verified Resend account email.
-    const results = await Promise.all(
-      NOTIFY_RECIPIENTS.map(async (recipient) => {
-        const res = await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            from: fromAddress,
-            to: [recipient],
-            subject: `[Hear Me Out M08] New ${role}: ${fullName}`,
-            html: htmlBody,
-            attachments,
-          }),
-        })
-        return { recipient, ok: res.ok, status: res.status, body: res.ok ? null : await res.text() }
+    const subject = `[Hear Me Out M08] New ${role}: ${fullName}`
+
+    // 1. Primary: Gmail SMTP (delivers directly to both inboxes with zero domain verification)
+    const gmailUser = process.env.GMAIL_USER
+    const gmailPass = process.env.GMAIL_APP_PASSWORD
+
+    if (gmailUser && gmailPass) {
+      const transporter = nodemailer.createTransport({
+        service: 'gmail',
+        auth: {
+          user: gmailUser,
+          pass: gmailPass.replace(/\s+/g, ''),
+        },
       })
-    )
 
-    const anySent = results.some((r) => r.ok)
-    if (!anySent) {
-      console.error('Resend email errors:', results)
-      return NextResponse.json({ sent: false, results }, { status: 500 })
+      await transporter.sendMail({
+        from: `Hear Me Out <${gmailUser}>`,
+        to: DIRECT_RECIPIENTS.join(', '),
+        subject,
+        html: htmlBody,
+        attachments: base64Data
+          ? [
+              {
+                filename: safeFilename,
+                content: Buffer.from(base64Data, 'base64'),
+                contentType: 'image/jpeg',
+              },
+            ]
+          : [],
+      })
+
+      return NextResponse.json({ sent: true, provider: 'gmail', recipients: DIRECT_RECIPIENTS })
     }
 
-    return NextResponse.json({ sent: true, results })
+    // 2. Fallback: Resend API if Gmail SMTP env vars are not set yet
+    const resendKey = process.env.RESEND_API_KEY
+    if (resendKey) {
+      const fromAddress = process.env.RESEND_FROM_EMAIL || 'Hear Me Out <onboarding@resend.dev>'
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: fromAddress,
+          to: ['myselflord3@gmail.com'],
+          subject,
+          html: htmlBody,
+          attachments: base64Data ? [{ filename: safeFilename, content: base64Data }] : [],
+        }),
+      })
+      const ok = res.ok
+      return NextResponse.json({ sent: ok, provider: 'resend', status: res.status })
+    }
+
+    return NextResponse.json({ sent: false, reason: 'No email provider configured' })
   } catch (err: any) {
     console.error('Notify route error:', err)
     return NextResponse.json({ sent: false, error: err?.message }, { status: 500 })
