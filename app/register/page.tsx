@@ -12,21 +12,14 @@ import {
   AlertCircle,
   RefreshCw,
   ArrowUpRight,
-  Calendar,
-  Clock,
-  MapPin,
-  Ticket,
   Mic,
   Users,
-  Coffee,
-  Flame,
-  MessageSquare,
   Smartphone,
 } from 'lucide-react'
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client'
 
-const UPI_NUMBER = '9313645763'
-const UPI_DEEP_LINK = `upi://pay?pa=${UPI_NUMBER}@upi&pn=${encodeURIComponent('Hear Me Out')}&am=400&cu=INR&tn=${encodeURIComponent('Hear Me Out M08 Registration')}`
+const UPI_ID = 'dewangi02-1@okaxis'
+const UPI_DEEP_LINK = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent('Hear Me Out')}&am=400&cu=INR&tn=${encodeURIComponent('Hear Me Out M08')}`
 const FEE_AMOUNT = 400
 
 const STAND_OPTIONS = [
@@ -100,7 +93,7 @@ export default function Motion08RegisterPage() {
 
   const handleCopyUpi = async () => {
     try {
-      await navigator.clipboard.writeText(UPI_NUMBER)
+      await navigator.clipboard.writeText(UPI_ID)
       setCopiedUpi(true)
       setTimeout(() => setCopiedUpi(false), 2200)
     } catch {
@@ -301,9 +294,7 @@ export default function Motion08RegisterPage() {
           /* ======================================================================= */
           <>
             <section className="reg-hero">
-              <div className="event-badge-m08">
-                <span>M08 • 27 DECEMBER 2026 • LIMITED SEATS</span>
-              </div>
+              <p className="reg-kicker">M08 • SUN, 27 DEC 2026 • 4:00 PM - 6:00 PM • MONKEY CAFE</p>
               <h1 className="reg-title">
                 ONE LAST ARGUMENT<br />
                 <span>BEFORE JANUARY 1.</span>
@@ -312,52 +303,27 @@ export default function Motion08RegisterPage() {
                 New year, new promises, same old habits? Skip the small talk this Sunday and step into a room where everyone actually has something real to say.
               </p>
 
-              <div className="reg-quick-meta">
-                <span><Calendar size={14} /> 27 Dec (Sun)</span>
-                <span><Clock size={14} /> 4:00 PM - 6:00 PM</span>
-                <span><MapPin size={14} /> Monkey Cafe, Drive-in Rd</span>
-                <span><Ticket size={14} /> ₹400/- (partly redeemable)</span>
-              </div>
-
-              {/* Value Breakdown: Why ₹400/- is worth it */}
-              <div className="reg-value-box">
-                <div className="reg-value-header">
-                  <strong>WHAT YOUR ₹400/- GETS YOU</strong>
-                  <span>10 Speaker Spots • Limited Room</span>
+              {/* Editorial Flyer Breakdown */}
+              <div className="reg-flyer-list">
+                <div className="reg-flyer-row">
+                  <span>ENTRY</span>
+                  <strong>₹400/- (partly redeemable on cafe F&amp;B)</strong>
                 </div>
-                <div className="reg-value-grid">
-                  <div className="reg-value-item">
-                    <Coffee size={16} />
-                    <div>
-                      <strong>Cafe Food &amp; Drinks Included</strong>
-                      <small>Partially redeemable on F&amp;B at Monkey Cafe during the evening.</small>
-                    </div>
-                  </div>
-                  <div className="reg-value-item">
-                    <Flame size={16} />
-                    <div>
-                      <strong>2 Hours of Live Unfiltered Debate</strong>
-                      <small>Two opposing teams, sharp rebuttals &amp; unexpected plot-twist scenarios.</small>
-                    </div>
-                  </div>
-                  <div className="reg-value-item">
-                    <MessageSquare size={16} />
-                    <div>
-                      <strong>Speak Up or Jump In From the Floor</strong>
-                      <small>Zero debating experience needed. Bring an opinion, leave questioning yourself.</small>
-                    </div>
-                  </div>
+                <div className="reg-flyer-row">
+                  <span>THE ROOM</span>
+                  <strong>2 teams, sharp rebuttals &amp; floor rounds</strong>
+                </div>
+                <div className="reg-flyer-row">
+                  <span>SPEAKERS</span>
+                  <strong>10 spots only (first-come, first-served)</strong>
                 </div>
               </div>
             </section>
 
-            <form onSubmit={handleSubmit} className="reg-form" noValidate>
+            <form onSubmit={handleSubmit} className="reg-sheet" noValidate>
               {/* Section 1: Basic Details */}
-              <div className="reg-card">
-                <div className="reg-card-header">
-                  <span className="reg-step-num">01</span>
-                  <h2>Your Details</h2>
-                </div>
+              <div className="reg-section">
+                <h2 className="reg-section-title">Your details</h2>
 
                 <div className="reg-field-group">
                   <label htmlFor="fullName" className="reg-label">
@@ -393,11 +359,8 @@ export default function Motion08RegisterPage() {
               </div>
 
               {/* Section 2: Your Stand & Role */}
-              <div className="reg-card">
-                <div className="reg-card-header">
-                  <span className="reg-step-num">02</span>
-                  <h2>Your Take &amp; Role</h2>
-                </div>
+              <div className="reg-section">
+                <h2 className="reg-section-title">Where do you stand?</h2>
 
                 <div className="reg-field-group">
                   <span className="reg-label">What is your stand?</span>
@@ -427,10 +390,10 @@ export default function Motion08RegisterPage() {
                       className={`reg-role-card ${role === 'Speaker' ? 'is-selected' : ''}`}
                     >
                       <div className="reg-role-top">
-                        <Mic size={18} />
+                        <Mic size={17} />
                         <strong>Speaker</strong>
                       </div>
-                      <small>Get on stage &amp; debate (10 seats max, first-come, first-served)</small>
+                      <small>Get on stage &amp; debate (10 seats max)</small>
                     </button>
 
                     <button
@@ -439,17 +402,17 @@ export default function Motion08RegisterPage() {
                       className={`reg-role-card ${role === 'Audience' ? 'is-selected' : ''}`}
                     >
                       <div className="reg-role-top">
-                        <Users size={18} />
+                        <Users size={17} />
                         <strong>Audience</strong>
                       </div>
-                      <small>Watch, react, vote &amp; join interactive floor rounds</small>
+                      <small>Watch, react, vote &amp; join floor rounds</small>
                     </button>
                   </div>
                 </div>
 
                 <div className="reg-field-group">
                   <label htmlFor="openingStatement" className="reg-label">
-                    If you are joining us as a speaker, drop your opening statement in 2-3 lines{' '}
+                    Opening statement in 2-3 lines (required for Speakers){' '}
                     {role === 'Speaker' && <span className="reg-req">*</span>}
                   </label>
                   <textarea
@@ -465,34 +428,26 @@ export default function Motion08RegisterPage() {
                     className="reg-textarea"
                   />
                   <small className="reg-hint">
-                    Note: Speaker registrations without an opening statement won&apos;t be considered.
+                    Speaker registrations without an opening statement won&apos;t be considered.
                   </small>
                 </div>
               </div>
 
               {/* Section 3: Pay ₹400/- & Upload Screenshot */}
-              <div className="reg-card reg-payment-card">
-                <div className="reg-card-header">
-                  <span className="reg-step-num">03</span>
-                  <h2>Pay ₹{FEE_AMOUNT}/- &amp; Upload Screenshot</h2>
-                </div>
+              <div className="reg-section">
+                <h2 className="reg-section-title">Pay ₹{FEE_AMOUNT}/- &amp; upload screenshot</h2>
 
                 <div className="reg-upi-box">
-                  <div className="reg-upi-info">
-                    <span className="reg-upi-label">ONE-TAP UPI PAYMENT (₹{FEE_AMOUNT}/-)</span>
+                  <a href={UPI_DEEP_LINK} className="button button-red reg-upi-pay-btn">
+                    <Smartphone size={17} />
+                    <span>PAY ₹{FEE_AMOUNT}/- VIA UPI APP</span>
+                    <ArrowUpRight size={15} />
+                  </a>
 
-                    <a href={UPI_DEEP_LINK} className="button button-black reg-upi-pay-btn">
-                      <Smartphone size={17} />
-                      <span>PAY ₹{FEE_AMOUNT}/- IN UPI APP (GPAY / PHONEPE / PAYTM)</span>
-                      <ArrowUpRight size={15} />
-                    </a>
-
-                    <div className="reg-upi-divider">
-                      <span>OR PAY TO UPI NUMBER</span>
-                    </div>
-
+                  <div className="reg-upi-fallback">
+                    <span className="reg-upi-label">OR COPY UPI ID</span>
                     <div className="reg-upi-number-row">
-                      <strong className="reg-upi-number">{UPI_NUMBER}</strong>
+                      <strong className="reg-upi-number">{UPI_ID}</strong>
                       <button
                         type="button"
                         onClick={handleCopyUpi}
@@ -504,14 +459,11 @@ export default function Motion08RegisterPage() {
                           </>
                         ) : (
                           <>
-                            <Copy size={14} /> Copy Number
+                            <Copy size={14} /> Copy
                           </>
                         )}
                       </button>
                     </div>
-                    <small className="reg-upi-note">
-                      On desktop or if the app button doesn&apos;t open, copy <strong>{UPI_NUMBER}</strong> and pay ₹{FEE_AMOUNT}/- in any UPI app, then upload your screenshot below.
-                    </small>
                   </div>
                 </div>
 
@@ -531,9 +483,9 @@ export default function Motion08RegisterPage() {
 
                   {!screenshotPreview ? (
                     <label htmlFor="paymentScreenshotInput" className="reg-upload-zone">
-                      <Upload size={22} />
+                      <Upload size={20} />
                       <strong>Tap to upload payment screenshot</strong>
-                      <span>JPG, PNG, or WEBP (Max 10 MB)</span>
+                      <span>JPG, PNG, or WEBP</span>
                     </label>
                   ) : (
                     <div className="reg-preview-box">
@@ -550,11 +502,8 @@ export default function Motion08RegisterPage() {
               </div>
 
               {/* Section 4: Topic Suggestion */}
-              <div className="reg-card">
-                <div className="reg-card-header">
-                  <span className="reg-step-num">04</span>
-                  <h2>One Last Thing (Optional)</h2>
-                </div>
+              <div className="reg-section">
+                <h2 className="reg-section-title">One last thing (optional)</h2>
 
                 <div className="reg-field-group">
                   <label htmlFor="suggestedTopic" className="reg-label">
