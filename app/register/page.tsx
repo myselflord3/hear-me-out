@@ -288,13 +288,32 @@ export default function Motion08RegisterPage() {
           /* ======================================================================= */
           <>
             <section className="reg-hero">
+              <div className="reg-hero-art" aria-hidden="true">
+                <svg viewBox="0 0 120 120" className="reg-starburst">
+                  <path
+                    d="M60 4 L71 38 L106 24 L84 52 L116 66 L82 76 L96 108 L64 88 L50 116 L46 82 L12 92 L36 64 L8 46 L42 42 Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </div>
               <div className="reg-hero-top">
                 <span className="reg-kicker">M08 • SUN, 27 DEC • 4-6 PM • MONKEY CAFE</span>
                 <span className="reg-sticker-tag">FINAL DEBATE OF 2026</span>
               </div>
               <h1 className="reg-title">
                 ONE LAST ARGUMENT<br />
-                <span>BEFORE JANUARY 1.</span>
+                <span className="reg-title-accent">
+                  BEFORE JANUARY 1.
+                  <svg viewBox="0 0 320 18" className="reg-brush-underline" preserveAspectRatio="none" aria-hidden="true">
+                    <path
+                      d="M4 12 C 75 3, 210 16, 316 6"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
               </h1>
               <p className="reg-intro">
                 New year, new promises, same old habits? Skip the small talk this Sunday and step into a room where everyone actually has something real to say.
@@ -316,6 +335,14 @@ export default function Motion08RegisterPage() {
                 </div>
               </div>
             </section>
+
+            <div className="reg-ticket-divider" aria-hidden="true">
+              <span className="reg-notch reg-notch-left" />
+              <span className="reg-tear-line" />
+              <span className="reg-tear-label">ADMIT ONE • MONKEY CAFE</span>
+              <span className="reg-tear-line" />
+              <span className="reg-notch reg-notch-right" />
+            </div>
 
             <form onSubmit={handleSubmit} className="reg-sheet" noValidate>
               {/* Section 1: Basic Details */}
