@@ -14,13 +14,11 @@ import {
   ArrowUpRight,
   Mic,
   Users,
-  Smartphone,
 } from 'lucide-react'
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client'
 
 const UPI_ID = 'dewangi02-1@okaxis'
 const UPI_NUMBER = '9313645763'
-const UPI_DEEP_LINK = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent('Hear Me Out')}&cu=INR&tn=${encodeURIComponent('Hear Me Out M08')}`
 const FEE_AMOUNT = 400
 
 const STAND_OPTIONS = [
@@ -150,11 +148,6 @@ export default function Motion08RegisterPage() {
 
     if (!role) {
       setErrorMessage('Please select whether you are joining as a Speaker or Audience.')
-      return
-    }
-
-    if (role === 'Speaker' && openingStatement.trim().length < 10) {
-      setErrorMessage('Speaker registrations without an opening statement (2-3 lines) will not be considered.')
       return
     }
 
@@ -295,7 +288,10 @@ export default function Motion08RegisterPage() {
           /* ======================================================================= */
           <>
             <section className="reg-hero">
-              <p className="reg-kicker">M08 • SUN, 27 DEC 2026 • 4:00 PM - 6:00 PM • MONKEY CAFE</p>
+              <div className="reg-hero-top">
+                <span className="reg-kicker">M08 • SUN, 27 DEC • 4-6 PM • MONKEY CAFE</span>
+                <span className="reg-sticker-tag">FINAL DEBATE OF 2026</span>
+              </div>
               <h1 className="reg-title">
                 ONE LAST ARGUMENT<br />
                 <span>BEFORE JANUARY 1.</span>
@@ -413,24 +409,16 @@ export default function Motion08RegisterPage() {
 
                 <div className="reg-field-group">
                   <label htmlFor="openingStatement" className="reg-label">
-                    Opening statement in 2-3 lines (required for Speakers){' '}
-                    {role === 'Speaker' && <span className="reg-req">*</span>}
+                    Opening statement in 2-3 lines (if joining as Speaker)
                   </label>
                   <textarea
                     id="openingStatement"
                     rows={3}
-                    placeholder={
-                      role === 'Speaker'
-                        ? 'Required for speakers: write your 2-3 line opening take...'
-                        : 'Optional for audience - or switch to Speaker above to pitch your take'
-                    }
+                    placeholder="Drop your 2-3 line opening take on resolutions..."
                     value={openingStatement}
                     onChange={(e) => setOpeningStatement(e.target.value)}
                     className="reg-textarea"
                   />
-                  <small className="reg-hint">
-                    Speaker registrations without an opening statement won&apos;t be considered.
-                  </small>
                 </div>
               </div>
 
@@ -440,7 +428,7 @@ export default function Motion08RegisterPage() {
 
                 <div className="reg-upi-box">
                   <div className="reg-upi-fallback" style={{ borderTop: 'none', paddingTop: 0 }}>
-                    <span className="reg-upi-label">PAY ₹{FEE_AMOUNT}/- TO UPI ID OR NUMBER (RECOMMENDED FOR GPAY)</span>
+                    <span className="reg-upi-label">PAY ₹{FEE_AMOUNT}/- VIA GPAY / PHONEPE / PAYTM</span>
                     <div className="reg-upi-number-row">
                       <strong className="reg-upi-number">{UPI_ID}</strong>
                       <button
@@ -460,18 +448,9 @@ export default function Motion08RegisterPage() {
                       </button>
                     </div>
                     <small className="reg-hint">
-                      Or pay to UPI Number: <strong>{UPI_NUMBER}</strong>
+                      Or pay to UPI Number: <strong>{UPI_NUMBER}</strong> (₹{FEE_AMOUNT}/- • partly redeemable on F&amp;B)
                     </small>
                   </div>
-
-                  <a href={UPI_DEEP_LINK} className="button button-black reg-upi-pay-btn">
-                    <Smartphone size={17} />
-                    <span>OPEN UPI APP (PHONEPE / PAYTM / BHIM)</span>
-                    <ArrowUpRight size={15} />
-                  </a>
-                  <small className="reg-hint">
-                    Note: GPay sometimes blocks browser app-links to personal UPI IDs with a false &ldquo;bank limit&rdquo; error. If that happens, copy <strong>{UPI_ID}</strong> above and pay directly inside GPay.
-                  </small>
                 </div>
 
                 <div className="reg-field-group">
