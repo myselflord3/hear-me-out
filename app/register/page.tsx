@@ -19,7 +19,8 @@ import {
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client'
 
 const UPI_ID = 'dewangi02-1@okaxis'
-const UPI_DEEP_LINK = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent('Hear Me Out')}&am=400&cu=INR&tn=${encodeURIComponent('Hear Me Out M08')}`
+const UPI_NUMBER = '9313645763'
+const UPI_DEEP_LINK = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent('Hear Me Out')}&cu=INR&tn=${encodeURIComponent('Hear Me Out M08')}`
 const FEE_AMOUNT = 400
 
 const STAND_OPTIONS = [
@@ -438,14 +439,8 @@ export default function Motion08RegisterPage() {
                 <h2 className="reg-section-title">Pay ₹{FEE_AMOUNT}/- &amp; upload screenshot</h2>
 
                 <div className="reg-upi-box">
-                  <a href={UPI_DEEP_LINK} className="button button-red reg-upi-pay-btn">
-                    <Smartphone size={17} />
-                    <span>PAY ₹{FEE_AMOUNT}/- VIA UPI APP</span>
-                    <ArrowUpRight size={15} />
-                  </a>
-
-                  <div className="reg-upi-fallback">
-                    <span className="reg-upi-label">OR COPY UPI ID</span>
+                  <div className="reg-upi-fallback" style={{ borderTop: 'none', paddingTop: 0 }}>
+                    <span className="reg-upi-label">PAY ₹{FEE_AMOUNT}/- TO UPI ID OR NUMBER (RECOMMENDED FOR GPAY)</span>
                     <div className="reg-upi-number-row">
                       <strong className="reg-upi-number">{UPI_ID}</strong>
                       <button
@@ -459,12 +454,24 @@ export default function Motion08RegisterPage() {
                           </>
                         ) : (
                           <>
-                            <Copy size={14} /> Copy
+                            <Copy size={14} /> Copy UPI ID
                           </>
                         )}
                       </button>
                     </div>
+                    <small className="reg-hint">
+                      Or pay to UPI Number: <strong>{UPI_NUMBER}</strong>
+                    </small>
                   </div>
+
+                  <a href={UPI_DEEP_LINK} className="button button-black reg-upi-pay-btn">
+                    <Smartphone size={17} />
+                    <span>OPEN UPI APP (PHONEPE / PAYTM / BHIM)</span>
+                    <ArrowUpRight size={15} />
+                  </a>
+                  <small className="reg-hint">
+                    Note: GPay sometimes blocks browser app-links to personal UPI IDs with a false &ldquo;bank limit&rdquo; error. If that happens, copy <strong>{UPI_ID}</strong> above and pay directly inside GPay.
+                  </small>
                 </div>
 
                 <div className="reg-field-group">
