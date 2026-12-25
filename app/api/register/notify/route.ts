@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-const NOTIFY_RECIPIENTS = ['adewangi02@gmail.com', 'tanmay.d.kashyap@gmail.com']
+const NOTIFY_RECIPIENTS = [
+  'myselflord3@gmail.com',
+  'adewangi02@gmail.com',
+  'tanmay.d.kashyap@gmail.com',
+]
 
 export async function POST(req: NextRequest) {
   try {
